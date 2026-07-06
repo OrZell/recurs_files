@@ -1,0 +1,27 @@
+from pathlib import Path
+from config import ALL_EXT, ALIASES
+from run import packages
+
+def resolve_import(current_file: Path, import_path: str):
+    flag = False
+    for alias in ALIASES:
+        if import_path.startswith(alias):
+            import_path = ALIASES[alias]
+            flag = True
+            
+    if not flag and not import_path.startswith("."):
+        packages.add(import_path)
+        return None
+
+    base = (current_file.parent / import_path).resolve()
+
+    for ext in ALL_EXT:
+        if base.with_suffix(ext).exists():
+            return base.with_suffix(ext)
+
+    for ext in ALL_EXT:
+        idx = base / ("index" + ext)
+        if idx.exists():
+            return idx
+
+    return None
