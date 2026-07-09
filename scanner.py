@@ -1,5 +1,5 @@
 from config import START_FOLDER, SUPPORTED_EXTENSIONS
-from run import queue, to_copy
+from utils import queue, to_copy
 
 def first_run():
     for file in START_FOLDER.rglob("*"):

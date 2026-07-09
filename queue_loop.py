@@ -1,4 +1,4 @@
-from run import queue, visited, to_copy
+from utils import queue, visited, to_copy, packages
 from parser import parse_imports
 from resolver import resolve_import
 from pathlib import Path
@@ -6,23 +6,24 @@ from pathlib import Path
 def queue_loop():
     while queue:
 
-        current: Path = queue.popleft()
+        current_file: Path = queue.pop()
 
-        if current in visited:
+        if current_file in visited:
             continue
 
-        if current not in to_copy:
-            to_copy.add(current)
+        if current_file not in to_copy:
+            to_copy.add(current_file)
 
-        visited.add(current)
+        visited.add(current_file)
 
-        to_copy.add(current)
-
-        imports = parse_imports(current)
+        imports = parse_imports(current_file)
 
         for imp in imports:
 
-            target = resolve_import(current, imp)
+            # target = resolve_import(current_file, imp)
 
-            if target and target not in visited:
-                queue.append(target)
+            # if target and target not in visited:
+            #     queue.append(target)
+            if imp:
+                packages.add(imp)
+        print(packages)

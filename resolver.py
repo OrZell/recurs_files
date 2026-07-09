@@ -1,16 +1,16 @@
 from pathlib import Path
 from config import ALL_EXT, ALIASES
-from run import packages
+from utils import packages
 
 def resolve_import(current_file: Path, import_path: str):
     flag = False
     for alias in ALIASES:
-        if import_path.startswith(alias):
-            import_path = ALIASES[alias]
+        if str(import_path).startswith(alias):
+            import_path = str(import_path).replace(alias, str(ALIASES[alias]))
             flag = True
             
     if not flag and not import_path.startswith("."):
-        packages.add(import_path)
+        # packages.add(import_path)
         return None
 
     base = (current_file.parent / import_path).resolve()
